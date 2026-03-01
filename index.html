@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Chord Gym</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <button id="openSettingsBtn" class="settings-toggle-btn" title="Settings"
+        style="font-size: 24px; display: flex; align-items: center; justify-content: center; line-height: 1;">
+        <span aria-hidden="true" style="margin-left: -2px; margin-top: 2px;">⚙️</span>
+    </button>
+    <div id="settingsOverlay"></div>
+
+    <div
+        style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; margin-bottom: 1.5rem;">
+        <img src="logo.png" alt="Block Chord Gym Logo"
+            style="height: 64px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        <h1 style="margin: 0; padding: 0;">Block Chord Gym</h1>
+    </div>
+
+    <div class="main-container">
+        <div id="rulesPanel" class="panel">
+            <h3>Harmonization Rules</h3>
+
+            <div class="rule-group">
+                <h4>CT Melody</h4>
+                <p>4CT</p>
+                <p>3CT + 1ST</p>
+            </div>
+
+            <div class="rule-group">
+                <h4>ST Melody</h4>
+                <p>3CT + 1ST</p>
+                <p>2CT + 2ST</p>
+            </div>
+
+            <div class="rule-group">
+                <h4>NST Melody</h4>
+                <p>2CT + 1ST + [1NST]</p>
+                <p>2CT + [2NST]</p>
+            </div>
+
+            <div class="legend">
+                <p><strong>Legend:</strong></p>
+                <p>CT = Chord Tones</p>
+                <p>ST = Scale Tones</p>
+                <p>NST = Non-Scale Tones</p>
+            </div>
+        </div>
+
+        <div id="gameContainer" class="panel">
+
+            <div class="canvas-container">
+                <canvas id="notationCanvas" width="800" height="600"></canvas>
+
+                <div id="progressIndicator">
+                    <div class="progress-circle">
+                        <div class="progress-text">Hold!</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedback"></div>
+
+            <div id="controls">
+                <button id="newPuzzle">New Puzzle</button>
+                <button id="toggleDebug">Toggle Debug</button>
+                <button id="showAnswer">Show Answer</button>
+            </div>
+
+            <div id="debugInfo"></div>
+        </div>
+
+        <div id="settingsPanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3
+                    style="margin: 0; padding: 0; border: none; font-size: 1.5rem; font-weight: 600; color: var(--text-primary);">
+                    Settings</h3>
+                <button id="closeSettingsBtn"
+                    style="background: none; border: none; font-size: 1.5rem; color: #6b7280; padding: 5px; cursor: pointer; box-shadow: none;">✕</button>
+            </div>
+
+            <div id="settingsContent">
+                <div class="settings-group">
+                    <h4>
+                        <span>Keys</span>
+                        <label class="select-all-checkbox">
+                            <input type="checkbox" id="selectAllKeys" checked> All
+                        </label>
+                    </h4>
+                    <div class="checkbox-group" id="keysGroup">
+                        <label><input type="checkbox" value="C" checked> C Major</label>
+                        <label><input type="checkbox" value="G" checked> G Major</label>
+                        <label><input type="checkbox" value="D" checked> D Major</label>
+                        <label><input type="checkbox" value="A" checked> A Major</label>
+                        <label><input type="checkbox" value="E" checked> E Major</label>
+                        <label><input type="checkbox" value="B" checked> B Major</label>
+                        <label><input type="checkbox" value="F#" checked> F# Major</label>
+                        <label><input type="checkbox" value="F" checked> F Major</label>
+                        <label><input type="checkbox" value="Bb" checked> Bb Major</label>
+                        <label><input type="checkbox" value="Eb" checked> Eb Major</label>
+                        <label><input type="checkbox" value="Ab" checked> Ab Major</label>
+                        <label><input type="checkbox" value="Db" checked> Db Major</label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h4>
+                        <span>Chord Types</span>
+                        <label class="select-all-checkbox">
+                            <input type="checkbox" id="selectAllChords" checked> All
+                        </label>
+                    </h4>
+                    <div class="checkbox-group" id="chordTypesGroup">
+                        <label><input type="checkbox" value="maj7" checked> Major 7</label>
+                        <label><input type="checkbox" value="-7" checked> Minor 7</label>
+                        <label><input type="checkbox" value="7" checked> Dominant 7</label>
+                        <label><input type="checkbox" value="-7b5" checked> Half-diminished 7</label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h4>
+                        <span>Melody Types</span>
+                        <label class="select-all-checkbox">
+                            <input type="checkbox" id="selectAllMelody" checked> All
+                        </label>
+                    </h4>
+                    <div class="checkbox-group" id="melodyTypesGroup">
+                        <label><input type="checkbox" value="CT" checked> Chord Tones (CT)</label>
+                        <label><input type="checkbox" value="NCT" checked> Non-Chord Tones (NCT)</label>
+                        <label><input type="checkbox" value="NST" checked> Non-Scale Tones (NST)</label>
+                    </div>
+                </div>
+
+                <button id="applySettings" style="width: 100%; margin-top: 20px;">Apply Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deviceStatusContainer">
+        <!-- Microphone Status Indicator -->
+        <div id="micStatus" class="disconnected" title="Click to enable acoustic piano detection">
+            <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M12 2C10.3431 2 9 3.34315 9 5V11C9 12.6569 10.3431 14 12 14C13.6569 14 15 12.6569 15 11V5C15 3.34315 13.6569 2 12 2Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19 10V11C19 14.866 15.866 18 12 18C8.13401 18 5 14.866 5 11V10" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 18V22M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <span class="status-dot"></span>
+            <span class="status-text">Mic Off</span>
+        </div>
+
+        <!-- MIDI Status Indicator -->
+        <div id="midiStatus" class="disconnected">
+            <svg class="keyboard-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M20 5H4C2.89543 5 2 5.89543 2 7V17C2 18.1046 2.89543 19 4 19H20C21.1046 19 22 18.1046 22 17V7C22 5.89543 21.1046 5 20 5Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M10 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M14 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M18 15V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M8 9V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M12 9V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M16 9V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <span class="status-dot"></span>
+            <span class="status-text">No MIDI</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
+    <script src="chordgym.js"></script>
+</body>
+
+</html>
