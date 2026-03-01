@@ -1,4 +1,4 @@
-# ChordGym - Harmony Puzzle Game
+# Block Chord Gym - Harmony Puzzle Game
 
 A web-based harmony puzzle game where players harmonize melody notes by creating 4-way close voicings using a MIDI keyboard.
 
